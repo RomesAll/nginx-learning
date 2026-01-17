@@ -1,0 +1,11 @@
+services:
+  nginx_pr1:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: nginx_pr1
+    container_name: nginx_pr1
+    volumes:
+      - ./nginx_conf:/etc/nginx/conf.d
+    ports:
+      - "85:80"
