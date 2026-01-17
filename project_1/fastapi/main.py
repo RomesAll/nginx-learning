@@ -1,19 +1,19 @@
-from fastapi import FastAPI, Header
+from fastapi import FastAPI, Header, Request
 import uvicorn
 
 app = FastAPI()
 
-@app.get("/")
-def hello_world():
-    return 'hello world'
+@app.get("/api/v1/")
+def hello_world(request: Request):
+    return {'hello': 'world', 'request': request.headers}
 
-@app.get('/item')
+@app.get('/api/v2/item')
 def item():
     return {'item': 'item'}
 
-@app.get("/header")
-def header(secret_code: str | None = Header(default=None)):
-    return {"Secret-Code": secret_code}
+@app.get("/api/v2/header")
+def header(request: Request, secret_code: str | None = Header(default=None)):
+    return {"Secret-Code": secret_code, 'request': request.headers}
 
 
 if __name__ == "__main__":
