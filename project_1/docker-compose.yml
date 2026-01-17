@@ -7,5 +7,26 @@ services:
     container_name: nginx_pr1
     volumes:
       - ./nginx_conf:/etc/nginx/conf.d
+      - ./static:/www/mysite/static/
     ports:
       - "85:80"
+    networks:
+      - nginx_network
+
+  fastapi:
+    build:
+      context: ./fastapi
+      dockerfile: Dockerfile
+    image: fastapi
+    container_name: fastapi
+    hostname: fastapi
+    volumes:
+      - ./fastapi:/app
+    ports:
+      - "8000:8000"
+    networks:
+      - nginx_network
+
+networks:
+  nginx_network:
+    driver: bridge
